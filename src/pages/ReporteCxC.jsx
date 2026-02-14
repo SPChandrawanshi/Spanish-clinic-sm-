@@ -16,7 +16,7 @@ const ReporteCxC = () => {
           <h1 className="text-2xl font-bold">Cuentas por Cobrar (CxC)</h1>
           <p className="text-gray-500 text-sm">Listado detallado de saldos pendientes de cobro por clientes y seguros.</p>
         </div>
-        <button className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
+        <button onClick={() => alert('Exportando listado de CxC...')} className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
           <Download size={18} /> Exportar Listado
         </button>
       </div>

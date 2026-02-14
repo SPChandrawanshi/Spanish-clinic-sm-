@@ -18,7 +18,7 @@ const ReporteArs = () => {
           <h1 className="text-2xl font-bold">Reportes por ARS / Seguros</h1>
           <p className="text-gray-500 text-sm">Distribución de facturación por aseguradora y efectividad de glosas.</p>
         </div>
-        <button className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
+        <button onClick={() => alert('Exportando analítica por ARS...')} className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
           <Download size={18} /> Exportar Analítica ARS
         </button>
       </div>

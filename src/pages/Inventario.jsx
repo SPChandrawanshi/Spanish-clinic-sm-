@@ -9,7 +9,7 @@ const Inventario = () => {
            <h1 className="text-2xl font-bold">Gestión de Inventario</h1>
            <p className="text-gray-500 text-sm">Seguimiento de insumos médicos, niveles de stock y consumo diario.</p>
         </div>
-        <button className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
+        <button onClick={() => alert('Abriendo formulario de nuevo artículo...')} className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
             <PlusCircle size={18} />
             Agregar Artículo
         </button>
@@ -55,7 +55,7 @@ const Inventario = () => {
                <input type="text" placeholder="Buscar por nombre o SKU..." className="w-full pl-11 pr-4 py-2.5 border border-gray-100 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all bg-white" />
             </div>
             <div className="flex gap-2">
-               <button className="flex items-center gap-2 px-4 py-2 border border-gray-100 rounded-xl text-xs font-bold text-gray-500 hover:bg-white hover:border-gray-200 transition-all shadow-sm">
+               <button onClick={() => alert('Aplicando filtros de categoría...')} className="flex items-center gap-2 px-4 py-2 border border-gray-100 rounded-xl text-xs font-bold text-gray-500 hover:bg-white hover:border-gray-200 transition-all shadow-sm">
                   <Filter size={16} />
                   Filtrar Categoría
                </button>
@@ -125,7 +125,7 @@ const Inventario = () => {
                            </div>
                         </td>
                         <td className="px-6 py-4 text-right">
-                           <button className="text-blue-600 hover:text-blue-700 border border-blue-100 hover:border-blue-200 px-3 py-1.5 rounded-xl text-[10px] font-black transition-all bg-white shadow-sm">REPONER</button>
+                           <button onClick={() => alert(`Reponiendo stock de ${item.name}...`)} className="text-blue-600 hover:text-blue-700 border border-blue-100 hover:border-blue-200 px-3 py-1.5 rounded-xl text-[10px] font-black transition-all bg-white shadow-sm">REPONER</button>
                         </td>
                      </tr>
                   ))}
@@ -190,9 +190,9 @@ const Inventario = () => {
                      </div>
                   </div>
 
-                  <button className="w-full py-2.5 rounded-xl bg-blue-50 text-blue-600 font-bold text-xs hover:bg-blue-600 hover:text-white transition-all border border-blue-100">
-                     REPONER STOCK
-                  </button>
+                   <button onClick={() => alert(`Reponiendo stock de ${item.name}...`)} className="w-full py-2.5 rounded-xl bg-blue-50 text-blue-600 font-bold text-xs hover:bg-blue-600 hover:text-white transition-all border border-blue-100">
+                      REPONER STOCK
+                   </button>
                </div>
             ))}
          </div>

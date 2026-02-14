@@ -17,11 +17,17 @@ const FacturaElectronica = () => {
           <p className="text-gray-500 text-sm">Gestión de facturación electrónica dominicana integrada con DGII.</p>
         </div>
         <div className="flex gap-3">
-          <button className="bg-white text-gray-600 border border-gray-200 px-5 py-2.5 rounded-full hover:bg-gray-50 text-sm font-bold flex items-center gap-2 transition-all shadow-sm">
+          <button 
+            onClick={() => alert('Sincronizando con DGII... (Simulación)')}
+            className="bg-white text-gray-600 border border-gray-200 px-5 py-2.5 rounded-full hover:bg-gray-50 text-sm font-bold flex items-center gap-2 transition-all shadow-sm"
+          >
             <RefreshCw size={18} />
             Sincronizar DGII
           </button>
-          <button className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
+          <button 
+            onClick={() => alert('Abriendo formulario de emisión de factura...')}
+            className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all"
+          >
             <PlusCircle size={18} />
             Emitir Factura Electrónica
           </button>

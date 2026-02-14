@@ -32,7 +32,7 @@ const Reportes = () => {
                 <Calendar size={18} />
                 Últimos 30 Días
             </button>
-            <button className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
+            <button onClick={() => alert('Iniciando exportación completa del sistema...')} className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
                 <Download size={18} />
                 Exportar Todo
             </button>

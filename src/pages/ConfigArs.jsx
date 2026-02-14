@@ -18,7 +18,7 @@ const ConfigArs = () => {
                <h1 className="text-2xl font-bold text-gray-800">Administración de ARS</h1>
                <p className="text-sm text-gray-500">Configure las Administradoras de Riesgos de Salud aceptadas en el centro.</p>
             </div>
-            <button className="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all">
+            <button onClick={() => alert('Abriendo formulario de nueva ARS...')} className="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all">
                <Plus size={18} /> Nueva ARS
             </button>
          </div>
@@ -35,9 +35,9 @@ const ConfigArs = () => {
             </div>
             <div className="flex items-center gap-3 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
                <span className="text-xs font-bold text-gray-500 uppercase whitespace-nowrap">Filtrar por:</span>
-               <button className="px-3 py-1.5 bg-blue-100 text-blue-700 rounded-lg text-xs font-bold whitespace-nowrap">Todas</button>
-               <button className="px-3 py-1.5 hover:bg-gray-100 text-gray-600 rounded-lg text-xs font-bold whitespace-nowrap">Activas</button>
-               <button className="px-3 py-1.5 hover:bg-gray-100 text-gray-600 rounded-lg text-xs font-bold whitespace-nowrap">Inactivas</button>
+               <button onClick={() => alert('Filtrando: Todas')} className="px-3 py-1.5 bg-blue-100 text-blue-700 rounded-lg text-xs font-bold whitespace-nowrap">Todas</button>
+               <button onClick={() => alert('Filtrando: Activas')} className="px-3 py-1.5 hover:bg-gray-100 text-gray-600 rounded-lg text-xs font-bold whitespace-nowrap">Activas</button>
+               <button onClick={() => alert('Filtrando: Inactivas')} className="px-3 py-1.5 hover:bg-gray-100 text-gray-600 rounded-lg text-xs font-bold whitespace-nowrap">Inactivas</button>
             </div>
          </div>
 
@@ -55,7 +55,7 @@ const ConfigArs = () => {
                         {ars.logo}
                      </div>
                      <div className="relative">
-                        <button className="text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-50">
+                        <button onClick={() => alert('Opciones adicionales...')} className="text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-50">
                            <MoreVertical size={18} />
                         </button>
                      </div>
@@ -83,10 +83,10 @@ const ConfigArs = () => {
                   </div>
 
                   <div className="mt-4 pt-4 border-t border-gray-50 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                     <button className="flex-1 bg-gray-50 hover:bg-gray-100 text-gray-700 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2">
+                     <button onClick={() => alert(`Editando ${ars.name}...`)} className="flex-1 bg-gray-50 hover:bg-gray-100 text-gray-700 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2">
                         <Edit2 size={14} /> Editar
                      </button>
-                     <button className="bg-red-50 hover:bg-red-100 text-red-600 p-2 rounded-lg">
+                     <button onClick={() => alert(`Eliminando ${ars.name}...`)} className="bg-red-50 hover:bg-red-100 text-red-600 p-2 rounded-lg">
                         <Trash2 size={16} />
                      </button>
                   </div>
@@ -94,7 +94,7 @@ const ConfigArs = () => {
             ))}
             
             {/* Add New Card Dummy */}
-            <div className="bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 p-5 flex flex-col items-center justify-center text-gray-400 hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-500 transition-all cursor-pointer min-h-[250px]">
+            <div onClick={() => alert('Abriendo formulario de nueva ARS...')} className="bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 p-5 flex flex-col items-center justify-center text-gray-400 hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-500 transition-all cursor-pointer min-h-[250px]">
                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-3 shadow-sm">
                   <Plus size={32} />
                </div>

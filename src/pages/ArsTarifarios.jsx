@@ -19,10 +19,10 @@ const ArsTarifarios = () => {
           <p className="text-sm text-gray-500">Gestione los códigos de servicio y sus coberturas por cada aseguradora.</p>
         </div>
         <div className="flex gap-2">
-           <button className="bg-white text-gray-700 border border-gray-200 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-gray-50">
+           <button onClick={() => alert('Exportando tarifarios...')} className="bg-white text-gray-700 border border-gray-200 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-gray-50">
               <Download size={18} /> Exportar
            </button>
-           <button className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2">
+           <button onClick={() => alert('Iniciando actualización masiva...')} className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2">
               <ClipboardList size={18} /> Actualizar Masivo
            </button>
         </div>

@@ -44,7 +44,7 @@ const ReporteCuentasVencidas = () => {
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
             <input type="text" placeholder="Buscar por cliente o NCF..." className="w-full pl-11 pr-4 py-3 border border-gray-100 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-red-100 bg-white shadow-sm" />
           </div>
-          <button className="flex items-center gap-2 px-5 py-2.5 border border-gray-100 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:bg-white transition-all shadow-sm">
+          <button onClick={() => alert('Generando listado de cobros en mora...')} className="flex items-center gap-2 px-5 py-2.5 border border-gray-100 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:bg-white transition-all shadow-sm">
             <Download size={16} /> Listado de Cobros
           </button>
         </div>

@@ -518,7 +518,7 @@ const Caja = () => {
              <button onClick={() => setIsModalOpen(true)} className="px-5 py-2.5 bg-green-600 text-white rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg shadow-green-200 hover:bg-green-700 transition-all">
                 <Plus size={18} /> Registrar Movimiento
              </button>
-             <button className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-all">
+             <button onClick={() => alert('Generando reporte de caja...')} className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-all">
                 <Download size={18} /> Reporte
              </button>
          </div>

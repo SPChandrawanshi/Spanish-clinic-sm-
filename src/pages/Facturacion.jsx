@@ -63,7 +63,7 @@ const Facturacion = () => {
                                 <p className="text-blue-600 text-xs font-black uppercase tracking-widest mt-1">#INV-{selectedInvoice.id}</p>
                             </div>
                             <div className="flex gap-2">
-                                <button className="p-2 hover:bg-blue-50 text-blue-600 rounded-xl transition-colors"><Download size={20} /></button>
+                                <button onClick={() => alert('Descargando PDF de la factura...')} className="p-2 hover:bg-blue-50 text-blue-600 rounded-xl transition-colors"><Download size={20} /></button>
                                 <button onClick={() => setIsViewModalOpen(false)} className="p-2 hover:bg-gray-100 text-gray-400 rounded-xl transition-colors"><X size={20} /></button>
                             </div>
                         </div>
@@ -125,7 +125,7 @@ const Facturacion = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <h1 className="text-2xl font-bold text-gray-800">Facturación</h1>
                 <div className="flex gap-2">
-                    <button className="flex items-center gap-2 bg-white border border-gray-200 text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-50 text-sm font-medium">
+                    <button onClick={() => alert('Exportando listado de facturas...')} className="flex items-center gap-2 bg-white border border-gray-200 text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-50 text-sm font-medium">
                         <Download size={16} />
                         Exportar
                     </button>

@@ -21,7 +21,7 @@ const ReporteFlujoCaja = () => {
           <p className="text-gray-500 text-sm">Monitoreo de liquidez en tiempo real basado en entradas y salidas de efectivo.</p>
         </div>
         <div className="flex gap-2">
-            <button className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
+            <button onClick={() => alert('Generando reporte de flujo de caja...')} className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
                 <Download size={18} /> Descargar PDF
             </button>
         </div>

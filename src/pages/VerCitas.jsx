@@ -39,7 +39,7 @@ const VerCitas = () => {
             <button className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
               <RefreshCw size={18} className="text-blue-600" />
             </button>
-            <button className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+            <button onClick={() => alert('Exportando lista de citas...')} className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
               <Download size={18} className="text-purple-600" />
             </button>
           </div>

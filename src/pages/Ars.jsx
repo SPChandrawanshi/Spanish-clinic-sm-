@@ -126,7 +126,7 @@ const Ars = () => {
                 <Plus size={18} />
                 Crear ARS
             </button>
-            <button className="bg-white border border-gray-200 text-gray-600 px-5 py-2.5 rounded-full hover:bg-gray-50 text-sm font-bold flex items-center gap-2 transition-all">
+            <button onClick={() => alert('Generando reportes de ARS...')} className="bg-white border border-gray-200 text-gray-600 px-5 py-2.5 rounded-full hover:bg-gray-50 text-sm font-bold flex items-center gap-2 transition-all">
                 <Download size={18} />
                 Reportes
             </button>

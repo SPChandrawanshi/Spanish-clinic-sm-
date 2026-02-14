@@ -17,7 +17,7 @@ const ArsCatalogo = () => {
           <h1 className="text-2xl font-bold text-gray-800">Catálogo de ARS</h1>
           <p className="text-sm text-gray-500">Directorio oficial de proveedores de seguros integrados.</p>
         </div>
-        <button className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all w-full md:w-auto justify-center">
+        <button onClick={() => alert('Abriendo formulario de nuevo proveedor ARS...')} className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all w-full md:w-auto justify-center">
           <Plus size={18} /> Nuevo Proveedor
         </button>
       </div>
@@ -33,7 +33,7 @@ const ArsCatalogo = () => {
           {providers.map((ars, idx) => (
             <div key={idx} className="group bg-white border border-gray-100 rounded-2xl p-5 hover:shadow-xl hover:border-blue-100 transition-all duration-300 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-4">
-                <button className="text-gray-400 hover:text-gray-600"><MoreVertical size={16} /></button>
+                <button onClick={() => alert('Opciones adicionales...')} className="text-gray-400 hover:text-gray-600"><MoreVertical size={16} /></button>
               </div>
               <div className="flex items-center gap-4 mb-4">
                  <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-black text-lg shadow-inner flex-shrink-0">
@@ -62,7 +62,7 @@ const ArsCatalogo = () => {
                  <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full ${ars.status === 'Activo' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
                     {ars.status}
                  </span>
-                 <button className="text-[10px] font-bold text-blue-600 hover:underline px-2">Editar Tarifarios</button>
+                 <button onClick={() => alert(`Editando tarifarios de ${ars.name}...`)} className="text-[10px] font-bold text-blue-600 hover:underline px-2">Editar Tarifarios</button>
               </div>
             </div>
           ))}

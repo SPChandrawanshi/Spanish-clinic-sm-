@@ -16,7 +16,7 @@ const CapitalAccionistas = () => {
           <h1 className="text-2xl font-bold">Capital y Accionistas</h1>
           <p className="text-gray-500 text-sm">Control patrimonial, distribución de acciones y registro de dividendos.</p>
         </div>
-        <button className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
+        <button onClick={() => alert('Iniciando registro de transacción de capital...')} className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
           <PlusCircle size={18} />
           Registrar Transacción de Capital
         </button>
@@ -59,7 +59,7 @@ const CapitalAccionistas = () => {
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
             <input type="text" placeholder="Buscar accionista..." className="w-full pl-11 pr-4 py-3 border border-gray-100 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100 bg-white" />
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-100 rounded-xl text-xs font-bold text-gray-500 hover:bg-white transition-all shadow-sm">
+          <button onClick={() => alert('Generando informe patrimonial...')} className="flex items-center gap-2 px-4 py-2 border border-gray-100 rounded-xl text-xs font-bold text-gray-500 hover:bg-white transition-all shadow-sm">
             <Download size={16} />
             Informe Patrimonial
           </button>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   DollarSign, Clock, AlertTriangle, Send, MoreVertical, Filter, Download, 
   User, Activity, FileText, CheckCircle, Search, Calendar, ChevronDown, Plus, X 
@@ -154,7 +155,7 @@ const FacturasView = ({ onView }) => (
             <button className="flex-1 md:flex-none px-4 py-2 bg-gray-50 text-gray-600 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-gray-100">
                <Calendar size={18} /> Este Mes
             </button>
-            <button className="flex-1 md:flex-none px-4 py-2 bg-gray-50 text-gray-600 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-gray-100">
+            <button onClick={() => alert('Filtrando por estado...')} className="flex-1 md:flex-none px-4 py-2 bg-gray-50 text-gray-600 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-gray-100">
                <Filter size={18} /> Estado
             </button>
          </div>
@@ -283,7 +284,7 @@ const AntiguedadView = () => (
                </div>
                <div className="text-right">
                   <p className="text-xl font-black text-gray-800">RD$ {(item.value/1000).toFixed(0)}k</p>
-                  <button className="text-[10px] font-bold text-blue-600 hover:underline uppercase tracking-wider mt-1">Ver Detalles</button>
+                  <button onClick={() => alert(`Mostrando detalles para rango: ${item.range}`)} className="text-[10px] font-bold text-blue-600 hover:underline uppercase tracking-wider mt-1">Ver Detalles</button>
                </div>
             </div>
          ))}
@@ -412,8 +413,8 @@ const Cxc = () => {
   return (
     <div className="min-h-screen bg-gray-50/30 p-6 md:p-8 max-w-7xl mx-auto space-y-8 font-sans relative">
       {/* Modal Ver Detalle CXC */}
-      {isViewModalOpen && selectedItem && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-gray-900/60 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+      {isViewModalOpen && selectedItem && createPortal(
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-gray-900/60 backdrop-blur-sm p-4 animate-in fade-in duration-300">
             <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-300 border border-gray-100">
                 <div className="p-8 border-b border-gray-50 flex justify-between items-center bg-gray-50/30">
                     <div>
@@ -443,16 +444,17 @@ const Cxc = () => {
                         </div>
                     </div>
                     <div className="flex gap-3">
-                        <button className="flex-1 py-4 bg-gray-900 text-white rounded-2xl text-sm font-black shadow-lg hover:bg-black transition-all active:scale-95 uppercase tracking-widest">Descargar Estado</button>
+                        <button onClick={() => alert('Generando estado de cuenta PDF...')} className="flex-1 py-4 bg-gray-900 text-white rounded-2xl text-sm font-black shadow-lg hover:bg-black transition-all active:scale-95 uppercase tracking-widest">Descargar Estado</button>
                         <button onClick={() => { setIsViewModalOpen(false); setIsPaymentModalOpen(true); }} className="flex-1 py-4 bg-emerald-600 text-white rounded-2xl text-sm font-black shadow-lg hover:bg-emerald-700 transition-all active:scale-95 uppercase tracking-widest">Registrar Pago</button>
                     </div>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
       )}
       {/* Modal Registrar Cobro - High Fidelity 2-Column */}
-      {isPaymentModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-gray-900/60 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+      {isPaymentModalOpen && createPortal(
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-gray-900/60 backdrop-blur-sm p-4 animate-in fade-in duration-300">
             <div className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-4xl overflow-hidden animate-in slide-in-from-bottom-8 duration-500 border border-white/20">
                 {/* Header Moderno con Gradiente */}
                 <div className="bg-gradient-to-r from-emerald-600 to-emerald-800 px-10 py-8 text-white relative overflow-hidden">
@@ -468,7 +470,7 @@ const Cxc = () => {
                     </div>
                 </div>
 
-                <form className="p-10 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 bg-[#F8FFF9]" onSubmit={(e) => { e.preventDefault(); setIsPaymentModalOpen(false); }}>
+                <form className="p-10 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 bg-[#F8FFF9]" onSubmit={(e) => { e.preventDefault(); setIsPaymentModalOpen(false); alert('Cobro registrado exitosamente!'); }}>
                     
                     {/* Columna 1: Origen del Fondo */}
                     <div className="space-y-6">
@@ -547,7 +549,8 @@ const Cxc = () => {
                     </div>
                 </form>
             </div>
-        </div>
+        </div>,
+        document.body
       )}
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm">
@@ -561,10 +564,10 @@ const Cxc = () => {
              <button onClick={() => setIsPaymentModalOpen(true)} className="w-full sm:w-auto px-4 py-2 bg-emerald-600 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-all">
                 <Plus size={18} /> Registrar Cobro
              </button>
-             <button className="w-full sm:w-auto px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-sm hover:bg-gray-50 transition-colors">
+             <button onClick={() => alert('Generando reporte Excel...')} className="w-full sm:w-auto px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-sm hover:bg-gray-50 transition-colors">
                 <Download size={18} /> Exportar
              </button>
-             <button className="w-full sm:w-auto px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all">
+             <button onClick={() => alert('Enviando recordatorios de pago a clientes vencidos...')} className="w-full sm:w-auto px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all">
                 <Send size={18} /> Enviar Recordatorios
              </button>
          </div>

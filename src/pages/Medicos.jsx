@@ -311,10 +311,16 @@ const Medicos = () => {
 
              {/* Actions */}
              <div className="flex gap-2 pt-4 border-t border-gray-50">
-                <button className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-bold hover:bg-gray-50 transition-colors">
+                <button 
+                  onClick={() => alert(`Visualizando perfil de ${doctor.name}`)}
+                  className="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-bold hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all shadow-sm"
+                >
                    Ver Perfil
                 </button>
-                <button className="bg-blue-600 text-white px-3 rounded-xl hover:bg-blue-700 transition-colors">
+                <button 
+                  onClick={() => alert('Opciones adicionales: Editar, Suspender, etc.')}
+                  className="bg-blue-600 text-white px-3 rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200 active:scale-95"
+                >
                    <MoreHorizontal size={20} />
                 </button>
              </div>

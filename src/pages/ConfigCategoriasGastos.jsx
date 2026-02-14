@@ -36,7 +36,7 @@ const ConfigCategoriasGastos = () => {
                <h1 className="text-2xl font-bold text-gray-800">Categorías de Gastos</h1>
                <p className="text-sm text-gray-500">Clasificación para el control presupuestario y reportes financieros.</p>
             </div>
-            <button className="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all">
+            <button onClick={() => alert('Creando nueva categoría de gastos...')} className="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all">
                <Plus size={18} /> Nueva Categoría
             </button>
          </div>
@@ -45,14 +45,14 @@ const ConfigCategoriasGastos = () => {
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                <div className="p-4 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
                   <h3 className="font-bold text-gray-700">Estructura de Cuentas</h3>
-                  <button className="text-xs text-blue-600 font-bold hover:underline">Expandir Todo</button>
+                  <button onClick={() => alert('Expandiendo todas las categorías...')} className="text-xs text-blue-600 font-bold hover:underline">Expandir Todo</button>
                </div>
                <div className="p-2">
                   {categories.map((cat) => (
                      <div key={cat.id} className="mb-2">
                         <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl cursor-pointer group transition-colors">
                            <div className="flex items-center gap-3">
-                              <button className="p-1 text-gray-400 hover:text-gray-600 rounded">
+                              <button onClick={() => alert('Alternar categoría...')} className="p-1 text-gray-400 hover:text-gray-600 rounded">
                                  {cat.subcategories && cat.subcategories.length > 0 ? <ChevronDown size={16} /> : <div className="w-4" />}
                               </button>
                               <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
@@ -79,7 +79,7 @@ const ConfigCategoriasGastos = () => {
                                     </span>
                                  </div>
                               ))}
-                              <button className="flex items-center gap-2 text-xs text-blue-500 font-bold p-2 hover:bg-blue-50 rounded-lg w-full text-left mt-1">
+                              <button onClick={() => alert('Agregando sub-categoría...')} className="flex items-center gap-2 text-xs text-blue-500 font-bold p-2 hover:bg-blue-50 rounded-lg w-full text-left mt-1">
                                  <Plus size={14} /> Agregar Sub-categoría
                               </button>
                            </div>
@@ -123,7 +123,7 @@ const ConfigCategoriasGastos = () => {
                                  #{tag}
                               </span>
                            ))}
-                           <button className="px-2 py-1 border border-dashed border-gray-300 text-gray-400 text-[10px] font-bold rounded hover:border-gray-400 hover:text-gray-500">
+                           <button onClick={() => alert('Creando nueva etiqueta...')} className="px-2 py-1 border border-dashed border-gray-300 text-gray-400 text-[10px] font-bold rounded hover:border-gray-400 hover:text-gray-500">
                               + Nueva
                            </button>
                         </div>

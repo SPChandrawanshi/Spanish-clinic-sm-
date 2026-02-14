@@ -18,7 +18,7 @@ const ArsPagos = () => {
           <p className="text-sm text-gray-500">Gestión de cobros, recibos de ingresos y conciliación de facturas pagadas.</p>
         </div>
         <div className="flex gap-2">
-           <button className="bg-green-600 text-white px-5 py-2.5 rounded-full hover:bg-green-700 shadow-lg shadow-green-200 text-sm font-bold flex items-center gap-2">
+           <button onClick={() => alert('Descargando planilla de pago...')} className="bg-green-600 text-white px-5 py-2.5 rounded-full hover:bg-green-700 shadow-lg shadow-green-200 text-sm font-bold flex items-center gap-2">
               <Download size={18} /> Planilla de Pago
            </button>
         </div>

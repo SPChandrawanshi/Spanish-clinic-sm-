@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Search, User, UserPlus, Filter, Download, MoreHorizontal, Phone, Mail, MapPin, Calendar, Heart, X, Save, CreditCard, ChevronDown, Activity } from 'lucide-react';
 
 const GestionPacientes = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  // ... (pacientes data remains the same)
   const pacientes = [
     { id: 1, name: 'Maria Rodriguez', age: 34, gender: 'Femenino', phone: '809-555-0123', insurance: 'ARS Humano', lastVisit: '10 Feb, 2026', status: 'Activo' },
     { id: 2, name: 'Jose Perez', age: 45, gender: 'Masculino', phone: '829-555-9876', insurance: 'Senasa Contributivo', lastVisit: '12 Feb, 2026', status: 'Activo' },
@@ -14,10 +16,10 @@ const GestionPacientes = () => {
   return (
     <div className="space-y-6 animate-fade-in text-gray-800">
       {/* Modal Nuevo Paciente */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      {isModalOpen && createPortal(
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-gray-900/60 backdrop-blur-md transition-opacity" onClick={() => setIsModalOpen(false)}></div>
-          <div className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-4xl overflow-hidden animate-fade-in-up relative z-10 border border-white/20">
+          <div className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-4xl overflow-hidden animate-fade-in-up relative z-10 border border-white/20 max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-blue-600 to-indigo-700 px-8 py-8 text-white relative h-32 flex items-end">
                <div className="absolute top-6 right-6 flex gap-2">
@@ -113,7 +115,8 @@ const GestionPacientes = () => {
                <span className="flex items-center gap-1"><div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div> Datos Protegidos</span>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -222,7 +225,10 @@ const GestionPacientes = () => {
                     </div>
                   </td>
                   <td className="px-6 py-5 text-right">
-                    <button className="text-gray-300 hover:text-blue-600 p-2 rounded-xl transition-all">
+                    <button 
+                      onClick={() => alert(`Acciones para ${pacIENTE.name}`)}
+                      className="text-gray-300 hover:text-blue-600 p-2 rounded-xl transition-all"
+                    >
                       <MoreHorizontal size={18} />
                     </button>
                   </td>
@@ -285,10 +291,16 @@ const GestionPacientes = () => {
 
               {/* Actions */}
               <div className="flex gap-2 pt-2">
-                 <button className="flex-1 py-2 text-sm font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl transition-colors">
+                 <button 
+                    onClick={() => alert(`Ver perfil de ${pacIENTE.name}`)}
+                    className="flex-1 py-2 text-sm font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl transition-colors"
+                 >
                     Ver Perfil
                  </button>
-                 <button className="p-2 text-gray-400 hover:text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors">
+                 <button 
+                    onClick={() => alert(`Opciones para ${pacIENTE.name}`)}
+                    className="p-2 text-gray-400 hover:text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors"
+                 >
                     <MoreHorizontal size={20} />
                  </button>
               </div>

@@ -17,7 +17,7 @@ const ReporteRentabilidadMedico = () => {
           <h1 className="text-2xl font-bold">Rentabilidad por Médico</h1>
           <p className="text-gray-500 text-sm">Desempeño financiero individual, volumen de pacientes y efectividad clínica.</p>
         </div>
-        <button className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
+        <button onClick={() => alert('Exportando reporte de desempeño médico...')} className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2 transition-all">
           <Download size={18} /> Exportar Desempeño
         </button>
       </div>

@@ -63,7 +63,7 @@ const GastosAnticipados = () => {
               <Filter size={16} />
               Filtrar
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 border border-gray-100 rounded-xl text-xs font-bold text-gray-500 hover:bg-white hover:border-gray-200 transition-all shadow-sm">
+            <button onClick={() => alert('Exportando gastos anticipados...')} className="flex items-center gap-2 px-4 py-2 border border-gray-100 rounded-xl text-xs font-bold text-gray-500 hover:bg-white hover:border-gray-200 transition-all shadow-sm">
               <Download size={16} />
               Exportar
             </button>

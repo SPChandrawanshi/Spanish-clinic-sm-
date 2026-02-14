@@ -10,7 +10,7 @@ const Gastos = () => {
            <p className="text-gray-500 text-sm">Seguimiento de costos operativos y gastos por categoría.</p>
         </div>
         <div className="flex gap-2">
-           <button className="bg-white border border-gray-200 text-gray-600 px-4 py-2 rounded-xl hover:bg-gray-50 text-sm font-bold flex items-center gap-2 transition-all shadow-sm">
+           <button onClick={() => alert('Exportando reporte de gastos...')} className="bg-white border border-gray-200 text-gray-600 px-4 py-2 rounded-xl hover:bg-gray-50 text-sm font-bold flex items-center gap-2 transition-all shadow-sm">
               <Download size={18} />
               Exportar
            </button>

@@ -19,7 +19,7 @@ const ArsFacturacion = () => {
           <p className="text-sm text-gray-500">Listado consolidado de comprobantes fiscales generados a aseguradoras.</p>
         </div>
         <div className="flex gap-2">
-           <button className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2">
+           <button onClick={() => alert('Generando archivo 606/607...')} className="bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 shadow-lg shadow-blue-200 text-sm font-bold flex items-center gap-2">
               <Download size={18} /> Generar Archivo 606/607
            </button>
         </div>

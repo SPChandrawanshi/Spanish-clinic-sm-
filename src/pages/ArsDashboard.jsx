@@ -23,7 +23,7 @@ const ArsDashboard = () => {
               <div className="w-8 h-8 rounded-full bg-green-500 border-2 border-white flex items-center justify-center text-[10px] text-white font-bold">S</div>
               <div className="w-8 h-8 rounded-full bg-amber-500 border-2 border-white flex items-center justify-center text-[10px] text-white font-bold">U</div>
            </div>
-           <button className="ml-4 text-blue-600 font-bold text-xs hover:underline">Configurar ARS</button>
+           <button onClick={() => alert('Abriendo configuración de ARS...')} className="ml-4 text-blue-600 font-bold text-xs hover:underline">Configurar ARS</button>
         </div>
       </div>
 
@@ -79,7 +79,7 @@ const ArsDashboard = () => {
          <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
             <h3 className="font-bold text-gray-800 mb-6 flex items-center justify-between">
                Facturación vs Recaudo ARS
-               <span className="text-xs text-blue-600 cursor-pointer font-bold hover:underline">Ver Reporte completo</span>
+               <span onClick={() => alert('Mostrando reporte completo...')} className="text-xs text-blue-600 cursor-pointer font-bold hover:underline">Ver Reporte completo</span>
             </h3>
             <div className="h-64">
                <ResponsiveContainer width="100%" height="100%">
@@ -124,12 +124,12 @@ const ArsDashboard = () => {
                      </div>
                      <div className="text-right">
                         <p className="text-xs font-black text-gray-800">RD$ {item.amount}</p>
-                        <button className="text-[10px] text-blue-600 font-bold hover:underline flex items-center gap-1 justify-end">Resolver <ArrowRight size={10} /></button>
+                        <button onClick={() => alert(`Resolviendo glosa de ${item.ars}...`)} className="text-[10px] text-blue-600 font-bold hover:underline flex items-center gap-1 justify-end">Resolver <ArrowRight size={10} /></button>
                      </div>
                   </div>
                ))}
             </div>
-            <button className="mt-6 w-full py-3 bg-gray-50 rounded-2xl text-xs font-bold text-gray-500 hover:bg-gray-100 transition-colors">Ver Todas las Glosas</button>
+            <button onClick={() => alert('Cargando listado de glosas...')} className="mt-6 w-full py-3 bg-gray-50 rounded-2xl text-xs font-bold text-gray-500 hover:bg-gray-100 transition-colors">Ver Todas las Glosas</button>
          </div>
       </div>
     </div>

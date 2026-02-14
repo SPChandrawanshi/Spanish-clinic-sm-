@@ -17,7 +17,7 @@ const AccionistasMovimientos = () => {
           <p className="text-gray-500 text-sm">Historial de transacciones bancarias, retiros y cambios en la composición de capital.</p>
         </div>
         <div className="flex gap-2">
-          <button className="bg-white text-gray-600 border border-gray-200 px-5 py-2.5 rounded-full hover:bg-gray-50 text-sm font-bold flex items-center gap-2 transition-all shadow-sm">
+          <button onClick={() => alert('Iniciando conciliación de capital...')} className="bg-white text-gray-600 border border-gray-200 px-5 py-2.5 rounded-full hover:bg-gray-50 text-sm font-bold flex items-center gap-2 transition-all shadow-sm">
             <FileDown size={18} />
             Conciliar Capital
           </button>
@@ -34,7 +34,7 @@ const AccionistasMovimientos = () => {
             <button className="flex items-center gap-2 px-5 py-2.5 border border-gray-100 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:bg-white transition-all shadow-sm">
               <Filter size={16} /> Filtrar
             </button>
-            <button className="flex items-center gap-2 px-5 py-2.5 border border-gray-100 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:bg-white transition-all shadow-sm">
+            <button onClick={() => alert('Exportando movimientos de capital...')} className="flex items-center gap-2 px-5 py-2.5 border border-gray-100 rounded-xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:bg-white transition-all shadow-sm">
               <Download size={16} /> Exportar
             </button>
           </div>
